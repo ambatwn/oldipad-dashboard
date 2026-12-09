@@ -133,8 +133,8 @@
     }
 
     .col-left {
-      -webkit-flex: 1.28;
-      flex: 1.28;
+      -webkit-flex: 1;
+      flex: 1;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -190,6 +190,8 @@
       flex-direction: row;
       -webkit-align-items: baseline;
       align-items: baseline;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
     .clock-ampm {
@@ -205,10 +207,10 @@
     }
 
     .clock-hm {
-      font-size: 196px;
+      font-size: 148px;
       font-weight: 800;
       line-height: 0.94;
-      letter-spacing: 6px;
+      letter-spacing: 4px;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
