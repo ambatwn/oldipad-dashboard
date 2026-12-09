@@ -2,7 +2,7 @@ name: Update Weather and FX Data
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
