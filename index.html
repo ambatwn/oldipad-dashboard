@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Desk">
+  <title>iPad 桌面看板</title>
+  <style>
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, "PingFang TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #090b10;
+      background-image: -webkit-radial-gradient(15% 15%, circle, #182235 0%, #090b10 65%);
+      background-image: radial-gradient(circle at 15% 15%, #182235 0%, #090b10 65%);
+      color: #f4f2ed;
+      padding: 20px 24px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    body.theme-light {
+      background-color: #f3f0e8;
+      background-image: -webkit-radial-gradient(15% 15%, circle, #fbf9f5 0%, #ede8dc 75%);
+      background-image: radial-gradient(circle at 15% 15%, #fbf9f5 0%, #ede8dc 75%);
+      color: #1c1b18;
+    }
+
+    /* 頂部極簡列 */
+    .top-bar {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .greeting-pill {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #8f98a8;
+    }
+
+    body.theme-light .greeting-pill {
+      color: #787266;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 4px;
+      background-color: #4ade80;
+      margin-right: 10px;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+    }
+
+    body.theme-light .status-dot {
+      background-color: #16a34a;
+      box-shadow: none;
+    }
+
+    .controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #c8ceda;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .pill-btn:active {
+      opacity: 0.7;
+    }
+
+    body.theme-light .pill-btn {
+      background-color: rgba(255, 255, 255, 0.75);
+      color: #4a463e;
+      border: 1px solid rgba(28, 27, 24, 0.1);
+    }
+
+    /* 主雙欄排版 */
+    .main-layout {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: stretch;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .col-left {
+      -webkit-flex: 1.28;
+      flex: 1.28;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      margin-right: 18px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .col-right {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .card {
+      background-color: rgba(20, 24, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    body.theme-light .card {
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(28, 27, 24, 0.07);
+      box-shadow: 0 14px 34px rgba(45, 38, 24, 0.07);
+    }
+
+    /* 時鐘區塊（字體加粗更清晰） */
+    .clock-card {
+      margin-bottom: 16px;
+      padding: 20px 24px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .clock-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: baseline;
+      align-items: baseline;
+    }
+
+    .clock-ampm {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #f59e0b;
+      margin-right: 12px;
+    }
+
+    body.theme-light .clock-ampm {
+      color: #d97706;
+    }
+
+    .clock-hm {
+      font-size: 140px;
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: 6px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.theme-light .clock-hm {
+      color: #141311;
+      text-shadow: none;
+    }
+
+    .clock-sec-wrap {
+      margin-left: 12px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .clock-sec {
+      font-size: 38px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #93c5fd;
+    }
+
+    body.theme-light .clock-sec {
+      color: #2563eb;
+    }
+
+    .date-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    body.theme-light .date-row {
+      border-top: 1px solid rgba(28, 27, 24, 0.07);
+    }
+
+    .date-text {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #d0d5df;
+    }
+
+    body.theme-light .date-text {
+      color: #3f3c35;
+    }
+
+    .weekday-badge {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: rgba(147, 197, 253, 0.14);
+      color: #93c5fd;
+    }
+
+    body.theme-light .weekday-badge {
+      background-color: rgba(37, 99, 235, 0.1);
+      color: #2563eb;
+    }
+
+    /* 天氣區塊（新竹市金雅里・逐時 + 5 日預報） */
+    .weather-card {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .card-head {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .card-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #e5e7eb;
+    }
+
+    body.theme-light .card-kicker {
+      color: #292524;
+    }
+
+    .weather-sub {
+      font-size: 12px;
+      color: #7e8798;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+
+    .small-btn {
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #9ca5b5;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    body.theme-light .small-btn {
+      border: 1px solid rgba(28, 27, 24, 0.14);
+      color: #6b655a;
+    }
+
+    .weather-top-summary {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    body.theme-light .weather-top-summary {
+      border-bottom: 1px solid rgba(28, 27, 24, 0.07);
+    }
+
+    .weather-now-left {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .weather-temp {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      margin-left: 10px;
+      margin-right: 12px;
+    }
+
+    .weather-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a6b0c3;
+    }
+
+    body.theme-light .weather-desc {
+      color: #5c574e;
+    }
+
+    .weather-meta {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #8f98a8;
+    }
+
+    body.theme-light .weather-meta {
+      color: #787266;
+    }
+
+    /* 逐時預報列 */
+    .hourly-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    body.theme-light .hourly-row {
+      border-bottom: 1px solid rgba(28, 27, 24, 0.07);
+    }
+
+    .hourly-item {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .hourly-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    body.theme-light .hourly-time {
+      color: #44403c;
+    }
+
+    .hourly-pop {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 4px;
+      height: 14px;
+    }
+
+    body.theme-light .hourly-pop {
+      color: #0284c7;
+    }
+
+    .hourly-temp {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* 5 日預報列表 */
+    .daily-list {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding-top: 8px;
+    }
+
+    .daily-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .daily-row:last-child {
+      border-bottom: none;
+    }
+
+    body.theme-light .daily-row {
+      border-bottom: 1px solid rgba(28, 27, 24, 0.05);
+    }
+
+    .daily-day {
+      width: 46px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .daily-icon-wrap {
+      width: 56px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .daily-pop {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-left: 4px;
+    }
+
+    body.theme-light .daily-pop {
+      color: #0284c7;
+    }
+
+    .daily-min {
+      width: 36px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 600;
+      color: #8f98a8;
+      margin-right: 10px;
+    }
+
+    .daily-bar-track {
+      -webkit-flex: 1;
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.theme-light .daily-bar-track {
+      background-color: rgba(28, 27, 24, 0.08);
+    }
+
+    .daily-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 3px;
+      background-color: #f59e0b;
+      background-image: -webkit-linear-gradient(left, #38bdf8, #f59e0b);
+      background-image: linear-gradient(to right, #38bdf8, #f59e0b);
+    }
+
+    .daily-max {
+      width: 36px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 10px;
+    }
+
+    /* 月曆區塊（今日日期更醒目） */
+    .calendar-card {
+      margin-bottom: 16px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    .cal-head {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: baseline;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .cal-month {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .cal-year {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7e8798;
+    }
+
+    body.theme-light .cal-year {
+      color: #857e72;
+    }
+
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .cal-table th {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #6b7280;
+      padding: 4px 0 6px 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    body.theme-light .cal-table th {
+      color: #8c8579;
+      border-bottom: 1px solid rgba(28, 27, 24, 0.06);
+    }
+
+    .cal-table td {
+      text-align: center;
+      vertical-align: middle;
+      padding: 2px 1px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .cal-day {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 17px;
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    body.theme-light .cal-day {
+      color: #2f2d28;
+    }
+
+    .cal-day.is-sunday {
+      color: #f87171;
+    }
+
+    body.theme-light .cal-day.is-sunday {
+      color: #dc2626;
+    }
+
+    .cal-day.is-saturday {
+      color: #93c5fd;
+    }
+
+    body.theme-light .cal-day.is-saturday {
+      color: #2563eb;
+    }
+
+    .cal-day.is-today {
+      background-color: #f59e0b;
+      color: #0b0d12;
+      font-size: 17px;
+      font-weight: 800;
+      border: 2px solid #fef3c7;
+      line-height: 30px;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 6px 16px rgba(245, 158, 11, 0.5);
+    }
+
+    body.theme-light .cal-day.is-today {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: 2px solid #dbeafe;
+      line-height: 30px;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 6px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    /* 日幣 / 台幣匯率區塊 */
+    .fx-card {
+      margin-bottom: 14px;
+      padding: 14px 18px;
+    }
+
+    .fx-body {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+
+    .fx-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: baseline;
+      align-items: baseline;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .fx-row-twd {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    body.theme-light .fx-row-twd {
+      border-top-color: rgba(28, 27, 24, 0.08);
+    }
+
+    .fx-rate-main {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #f59e0b;
+    }
+
+    body.theme-light .fx-rate-main {
+      color: #d97706;
+    }
+
+    .fx-rate-twd {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #60a5fa;
+    }
+
+    body.theme-light .fx-rate-twd {
+      color: #2563eb;
+    }
+
+    .fx-rate-sub {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 8px;
+      color: #9ca3af;
+    }
+
+    body.theme-light .fx-rate-sub {
+      color: #6b7280;
+    }
+
+    /* 便利貼 / 待辦區塊 */
+    .notes-card {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      min-height: 0;
+      padding: 14px 16px;
+    }
+
+    .notes-input-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .notes-input {
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #f4f2ed;
+      outline: none;
+      margin-right: 8px;
+      -webkit-appearance: none;
+    }
+
+    body.theme-light .notes-input {
+      background-color: rgba(28, 27, 24, 0.04);
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      color: #1c1b18;
+    }
+
+    .notes-add-btn {
+      background-color: #f59e0b;
+      color: #111318;
+      border: none;
+      border-radius: 12px;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    body.theme-light .notes-add-btn {
+      background-color: #1c1b18;
+      color: #ffffff;
+    }
+
+    .notes-list {
+      -webkit-flex: 1;
+      flex: 1;
+      max-height: 180px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .note-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    body.theme-light .note-item {
+      border-bottom: 1px solid rgba(28, 27, 24, 0.06);
+    }
+
+    .note-left {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .note-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      margin-right: 10px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #111318;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    body.theme-light .note-check {
+      border: 1.5px solid rgba(28, 27, 24, 0.28);
+      color: #ffffff;
+    }
+
+    .note-item.is-done .note-check {
+      background-color: #4ade80;
+      border-color: #4ade80;
+    }
+
+    body.theme-light .note-item.is-done .note-check {
+      background-color: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .note-text {
+      font-size: 14px;
+      line-height: 1.35;
+      color: #e2e6ee;
+      word-break: break-word;
+    }
+
+    body.theme-light .note-text {
+      color: #2f2d28;
+    }
+
+    .note-item.is-done .note-text {
+      text-decoration: line-through;
+      color: #6b7280;
+    }
+
+    .note-del-btn {
+      background-color: transparent;
+      border: none;
+      color: #6b7280;
+      font-size: 16px;
+      padding: 4px 8px;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+
+    .notes-empty {
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    /* 直向 iPad 與手機版面調整 */
+    @media screen and (max-width: 820px) {
+      body {
+        padding: 16px;
+        height: auto;
+        min-height: 100%;
+      }
+      .main-layout {
+        -webkit-flex-direction: column;
+        flex-direction: column;
+      }
+      .col-left {
+        margin-right: 0;
+        margin-bottom: 16px;
+      }
+      .clock-hm {
+        font-size: 104px;
+        letter-spacing: 4px;
+      }
+      .notes-card {
+        min-height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="greeting-pill">
+      <span class="status-dot"></span>
+      <span id="greeting-text">GOOD EVENING</span>
+    </div>
+    <div class="controls">
+      <button type="button" class="pill-btn" id="btn-format">24H</button>
+      <button type="button" class="pill-btn" id="btn-theme">淺色模式</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div class="col-left">
+      <div class="card clock-card">
+        <div class="clock-row">
+          <span class="clock-ampm" id="clock-ampm" style="display: none;">AM</span>
+          <span class="clock-hm" id="clock-hm">--:--</span>
+        </div>
+        <div class="date-row">
+          <span class="date-text" id="date-text">---- 年 -- 月 -- 日</span>
+          <span class="weekday-badge" id="weekday-badge">---</span>
+        </div>
+      </div>
+
+      <div class="card weather-card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">新竹市金雅里</span>
+            <span class="weather-sub" id="weather-updated">讀取中...</span>
+          </div>
+          <button type="button" class="small-btn" id="btn-weather-refresh">重新整理</button>
+        </div>
+
+        <div class="weather-top-summary">
+          <div class="weather-now-left">
+            <div id="weather-icon"></div>
+            <div class="weather-temp" id="weather-temp">--°</div>
+            <div class="weather-desc" id="weather-desc">讀取氣象資料...</div>
+          </div>
+          <div class="weather-meta" id="weather-meta">
+            <div>風速 -- km/h</div>
+          </div>
+        </div>
+
+        <div class="hourly-row" id="hourly-row">
+          <div class="hourly-item"><span class="hourly-time">現在</span><span class="hourly-temp">--°</span></div>
+        </div>
+
+        <div class="daily-list" id="daily-list"></div>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="card calendar-card">
+        <div class="cal-head">
+          <span class="cal-month" id="cal-month">-- 月</span>
+          <span class="cal-year" id="cal-year">----</span>
+        </div>
+        <table class="cal-table">
+          <thead>
+            <tr>
+              <th>日</th>
+              <th>一</th>
+              <th>二</th>
+              <th>三</th>
+              <th>四</th>
+              <th>五</th>
+              <th>六</th>
+            </tr>
+          </thead>
+          <tbody id="cal-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card fx-card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">日幣 / 台幣匯率</span>
+            <span class="weather-sub" id="fx-updated">讀取中...</span>
+          </div>
+          <button type="button" class="small-btn" id="btn-fx-refresh">重新整理</button>
+        </div>
+        <div class="fx-body">
+          <div class="fx-row">
+            <div class="fx-rate-main" id="fx-rate-main">1 JPY = -- TWD</div>
+            <div class="fx-rate-sub" id="fx-rate-sub">100 日圓 ≈ -- 台幣</div>
+          </div>
+          <div class="fx-row fx-row-twd">
+            <div class="fx-rate-twd" id="fx-rate-twd">1 TWD = -- JPY</div>
+            <div class="fx-rate-sub" id="fx-rate-twd-sub">1000 台幣 ≈ -- 日圓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card notes-card">
+        <div class="card-head">
+          <span class="card-kicker">NOTES &amp; TODO</span>
+          <button type="button" class="small-btn" id="btn-clear-done">清除已完成</button>
+        </div>
+        <div class="notes-input-row">
+          <input type="text" class="notes-input" id="note-input" placeholder="輸入待辦或便利貼...">
+          <button type="button" class="notes-add-btn" id="btn-note-add">新增</button>
+        </div>
+        <div class="notes-list" id="notes-list">
+          <div class="notes-empty">讀取中...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      var SHORT_WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      var MONTH_NAMES = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+      var use24Hour = true;
+      var useLightTheme = false;
+      var lastRenderedDayKey = '';
+
+      var elGreeting = document.getElementById('greeting-text');
+      var elClockAmPm = document.getElementById('clock-ampm');
+      var elClockHm = document.getElementById('clock-hm');
+      var elDateText = document.getElementById('date-text');
+      var elWeekdayBadge = document.getElementById('weekday-badge');
+      var elBtnFormat = document.getElementById('btn-format');
+      var elBtnTheme = document.getElementById('btn-theme');
+      var elBtnWeatherRefresh = document.getElementById('btn-weather-refresh');
+      var elWeatherIcon = document.getElementById('weather-icon');
+      var elWeatherTemp = document.getElementById('weather-temp');
+      var elWeatherDesc = document.getElementById('weather-desc');
+      var elWeatherMeta = document.getElementById('weather-meta');
+      var elWeatherUpdated = document.getElementById('weather-updated');
+      var elHourlyRow = document.getElementById('hourly-row');
+      var elDailyList = document.getElementById('daily-list');
+      var elCalMonth = document.getElementById('cal-month');
+      var elCalYear = document.getElementById('cal-year');
+      var elCalBody = document.getElementById('cal-body');
+      var elNoteInput = document.getElementById('note-input');
+      var elBtnNoteAdd = document.getElementById('btn-note-add');
+      var elBtnClearDone = document.getElementById('btn-clear-done');
+      var elNotesList = document.getElementById('notes-list');
+
+      function pad2(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function savePref(key, value) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (e) {}
+      }
+
+      function loadPref(key) {
+        try {
+          if (window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      }
+
+      function applyPreferences() {
+        var savedFormat = loadPref('oldipad_24h');
+        var savedTheme = loadPref('oldipad_theme');
+
+        if (savedFormat === 'false') {
+          use24Hour = false;
+        }
+        if (savedTheme === 'light') {
+          useLightTheme = true;
+        }
+
+        updateControlLabels();
+        document.body.className = useLightTheme ? 'theme-light' : '';
+      }
+
+      function updateControlLabels() {
+        elBtnFormat.innerHTML = use24Hour ? '24H' : '12H';
+        elBtnTheme.innerHTML = useLightTheme ? '深色模式' : '淺色模式';
+      }
+
+      function getGreeting(hours) {
+        if (hours >= 5 && hours < 12) { return '早安・MORNING'; }
+        if (hours >= 12 && hours < 18) { return '午安・AFTERNOON'; }
+        if (hours >= 18 && hours < 23) { return '晚安・EVENING'; }
+        return '夜深了・NIGHT';
+      }
+
+      function renderCalendar(year, month, todayDate) {
+        var firstDay = new Date(year, month, 1).getDay();
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var html = '';
+        var day = 1;
+        var row;
+        var col;
+
+        elCalMonth.innerHTML = MONTH_NAMES[month];
+        elCalYear.innerHTML = year + ' 年';
+
+        for (row = 0; row < 6; row++) {
+          if (day > daysInMonth) {
+            break;
+          }
+          html += '<tr>';
+          for (col = 0; col < 7; col++) {
+            if ((row === 0 && col < firstDay) || day > daysInMonth) {
+              html += '<td></td>';
+            } else {
+              var classes = 'cal-day';
+              if (day === todayDate) {
+                classes += ' is-today';
+              } else if (col === 0) {
+                classes += ' is-sunday';
+              } else if (col === 6) {
+                classes += ' is-saturday';
+              }
+              html += '<td><span class="' + classes + '">' + day + '</span></td>';
+              day++;
+            }
+          }
+          html += '</tr>';
+        }
+
+        elCalBody.innerHTML = html;
+      }
+
+      var LUNAR_INFO = [
+        0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+        0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+        0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+        0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+        0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+        0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+        0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+        0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+        0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+        0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+        0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+        0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+        0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+        0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+        0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+        0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+        0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+        0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+        0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+        0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+        0x0d520
+      ];
+      var LUNAR_MONTHS = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '臘'];
+      var LUNAR_DAYS_PREFIX = ['初', '十', '廿', '三'];
+      var LUNAR_DAYS_NUM = ['日', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+      function lunarYearDays(y) {
+        var i, sum = 348;
+        for (i = 0x8000; i > 0x8; i >>= 1) {
+          sum += (LUNAR_INFO[y - 1900] & i) ? 1 : 0;
+        }
+        return sum + lunarLeapDays(y);
+      }
+
+      function lunarLeapMonth(y) {
+        return LUNAR_INFO[y - 1900] & 0xf;
+      }
+
+      function lunarLeapDays(y) {
+        if (lunarLeapMonth(y)) {
+          return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
+        }
+        return 0;
+      }
+
+      function lunarMonthDays(y, m) {
+        return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29;
+      }
+
+      function getLunarDateStr(year, month0, day) {
+        if (year < 1900 || year > 2100) {
+          return '';
+        }
+        var offset = Math.round((Date.UTC(year, month0, day) - Date.UTC(1900, 0, 31)) / 86400000);
+        var i, temp = 0;
+        for (i = 1900; i < 2101 && offset > 0; i++) {
+          temp = lunarYearDays(i);
+          offset -= temp;
+        }
+        if (offset < 0) {
+          offset += temp;
+          i--;
+        }
+        var lYear = i;
+        var leap = lunarLeapMonth(lYear);
+        var isLeap = false;
+        for (i = 1; i < 13 && offset > 0; i++) {
+          if (leap > 0 && i === (leap + 1) && !isLeap) {
+            --i;
+            isLeap = true;
+            temp = lunarLeapDays(lYear);
+          } else {
+            temp = lunarMonthDays(lYear, i);
+          }
+          if (isLeap && i === (leap + 1)) {
+            isLeap = false;
+          }
+          offset -= temp;
+        }
+        if (offset === 0 && leap > 0 && i === leap + 1) {
+          if (isLeap) {
+            isLeap = false;
+          } else {
+            isLeap = true;
+            --i;
+          }
+        }
+        if (offset < 0) {
+          offset += temp;
+          --i;
+        }
+        var lMonth = i;
+        var lDay = offset + 1;
+        var mStr = (isLeap ? '閏' : '') + LUNAR_MONTHS[lMonth - 1] + '月';
+        var dStr = '';
+        if (lDay === 10) {
+          dStr = '初十';
+        } else if (lDay === 20) {
+          dStr = '二十';
+        } else if (lDay === 30) {
+          dStr = '三十';
+        } else {
+          dStr = LUNAR_DAYS_PREFIX[Math.floor(lDay / 10)] + LUNAR_DAYS_NUM[lDay % 10];
+        }
+        return '農曆' + mStr + dStr;
+      }
+
+      var cachedLunarDayKey = '';
+      var cachedLunarStr = '';
+
+      function updateClock() {
+        var now = new Date();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var seconds = now.getSeconds();
+        var year = now.getFullYear();
+        var month = now.getMonth();
+        var date = now.getDate();
+        var weekday = WEEKDAYS[now.getDay()];
+
+        elGreeting.innerHTML = getGreeting(hours);
+
+        if (use24Hour) {
+          elClockAmPm.style.display = 'none';
+          elClockHm.innerHTML = pad2(hours) + ':' + pad2(minutes);
+        } else {
+          var ampm = hours >= 12 ? 'PM' : 'AM';
+          var h12 = hours % 12;
+          if (h12 === 0) {
+            h12 = 12;
+          }
+          elClockAmPm.style.display = 'inline';
+          elClockAmPm.innerHTML = ampm;
+          elClockHm.innerHTML = pad2(h12) + ':' + pad2(minutes);
+        }
+
+        var dayKey = year + '-' + month + '-' + date;
+        if (dayKey !== cachedLunarDayKey) {
+          cachedLunarDayKey = dayKey;
+          cachedLunarStr = getLunarDateStr(year, month, date);
+        }
+        elDateText.innerHTML = year + ' 年 ' + (month + 1) + ' 月 ' + date + ' 日' + (cachedLunarStr ? ' ・ ' + cachedLunarStr : '');
+        elWeekdayBadge.innerHTML = weekday;
+
+        if (dayKey !== lastRenderedDayKey) {
+          lastRenderedDayKey = dayKey;
+          renderCalendar(year, month, date);
+        }
+      }
+
+      function weatherIconSvg(code, size) {
+        var s = size || 22;
+        if (code === 0) {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+        }
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13v8"></path><path d="M8 13v8"></path><path d="M12 15v8"></path><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>';
+        }
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>';
+      }
+
+      function weatherCodeToText(code) {
+        if (code === 0) { return '晴朗無雲'; }
+        if (code === 1 || code === 2) { return '晴時多雲'; }
+        if (code === 3) { return '多雲時陰'; }
+        if (code === 45 || code === 48) { return '起霧'; }
+        if (code >= 51 && code <= 57) { return '微雨'; }
+        if (code >= 61 && code <= 67) { return '降雨'; }
+        if (code >= 71 && code <= 77) { return '降雪'; }
+        if (code >= 80 && code <= 82) { return '陣雨'; }
+        if (code >= 95) { return '雷陣雨'; }
+        return '天氣代碼 ' + code;
+      }
+
+      function formatHourLabel(isoStr, index) {
+        if (index === 0) {
+          return '現在';
+        }
+        var hourPart = parseInt(isoStr.slice(11, 13), 10);
+        if (isNaN(hourPart)) {
+          return isoStr.slice(11, 16);
+        }
+        if (hourPart === 0) { return '凌晨12時'; }
+        if (hourPart < 6) { return '凌晨' + hourPart + '時'; }
+        if (hourPart < 12) { return '上午' + hourPart + '時'; }
+        if (hourPart === 12) { return '中午12時'; }
+        if (hourPart < 18) { return '下午' + (hourPart - 12) + '時'; }
+        return '晚上' + (hourPart - 12) + '時';
+      }
+
+      function formatDayLabel(dateStr, index) {
+        if (index === 0) {
+          return '今天';
+        }
+        var parts = dateStr.split('-');
+        if (parts.length === 3) {
+          var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+          return SHORT_WEEKDAYS[d.getDay()];
+        }
+        return dateStr;
+      }
+
+      function renderWeather(data) {
+        var cw = data && data.current_weather;
+        if (!cw) {
+          return false;
+        }
+        var now = new Date();
+        elWeatherIcon.innerHTML = weatherIconSvg(cw.weathercode, 30);
+        elWeatherTemp.innerHTML = Math.round(cw.temperature) + '°';
+        elWeatherDesc.innerHTML = weatherCodeToText(cw.weathercode);
+        elWeatherUpdated.innerHTML = '更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+        var daily = data.daily;
+        if (daily && daily.temperature_2m_max && daily.temperature_2m_min) {
+          var todayMax = Math.round(daily.temperature_2m_max[0]);
+          var todayMin = Math.round(daily.temperature_2m_min[0]);
+          elWeatherMeta.innerHTML =
+            '<div>最高 ' + todayMax + '° / 最低 ' + todayMin + '°</div>' +
+            '<div>風速 ' + cw.windspeed + ' km/h</div>';
+        } else {
+          elWeatherMeta.innerHTML = '<div>風速 ' + cw.windspeed + ' km/h</div>';
+        }
+
+        // 逐時預報（從現在這個小時起算 6 筆）
+        var hourly = data.hourly;
+        if (hourly && hourly.time && hourly.temperature_2m) {
+          var nowPrefix = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + 'T' + pad2(now.getHours());
+          var startIdx = 0;
+          var i;
+          for (i = 0; i < hourly.time.length; i++) {
+            if (hourly.time[i].indexOf(nowPrefix) === 0) {
+              startIdx = i;
+              break;
+            }
+          }
+          var hourlyHtml = '';
+          for (i = 0; i < 6; i++) {
+            var idx = startIdx + i;
+            if (idx >= hourly.time.length) {
+              break;
+            }
+            var hTime = formatHourLabel(hourly.time[idx], i);
+            var hCode = hourly.weathercode ? hourly.weathercode[idx] : cw.weathercode;
+            var hPop = hourly.precipitation_probability ? hourly.precipitation_probability[idx] : 0;
+            var hTemp = Math.round(hourly.temperature_2m[idx]);
+            var popText = (hPop !== null && hPop >= 20) ? (hPop + '%') : '';
+
+            hourlyHtml +=
+              '<div class="hourly-item">' +
+                '<div class="hourly-time">' + hTime + '</div>' +
+                weatherIconSvg(hCode, 20) +
+                '<div class="hourly-pop">' + popText + '</div>' +
+                '<div class="hourly-temp">' + hTemp + '°</div>' +
+              '</div>';
+          }
+          elHourlyRow.innerHTML = hourlyHtml;
+        }
+
+        // 5 日預報
+        if (daily && daily.time && daily.temperature_2m_min && daily.temperature_2m_max) {
+          var globalMin = 999;
+          var globalMax = -999;
+          var dCount = Math.min(5, daily.time.length);
+          var j;
+          for (j = 0; j < dCount; j++) {
+            if (daily.temperature_2m_min[j] < globalMin) { globalMin = daily.temperature_2m_min[j]; }
+            if (daily.temperature_2m_max[j] > globalMax) { globalMax = daily.temperature_2m_max[j]; }
+          }
+          var span = globalMax - globalMin;
+          if (span < 1) { span = 1; }
+
+          var dailyHtml = '';
+          for (j = 0; j < dCount; j++) {
+            var dLabel = formatDayLabel(daily.time[j], j);
+            var dCode = daily.weathercode ? daily.weathercode[j] : 0;
+            var dPop = daily.precipitation_probability_max ? daily.precipitation_probability_max[j] : 0;
+            var dMin = Math.round(daily.temperature_2m_min[j]);
+            var dMax = Math.round(daily.temperature_2m_max[j]);
+            var leftPct = Math.round(((daily.temperature_2m_min[j] - globalMin) / span) * 100);
+            var rightPct = Math.round(((globalMax - daily.temperature_2m_max[j]) / span) * 100);
+            var popStr = (dPop !== null && dPop >= 20) ? (dPop + '%') : '';
+
+            dailyHtml +=
+              '<div class="daily-row">' +
+                '<div class="daily-day">' + dLabel + '</div>' +
+                '<div class="daily-icon-wrap">' +
+                  weatherIconSvg(dCode, 18) +
+                  '<span class="daily-pop">' + popStr + '</span>' +
+                '</div>' +
+                '<div class="daily-min">' + dMin + '°</div>' +
+                '<div class="daily-bar-track">' +
+                  '<div class="daily-bar-fill" style="left:' + leftPct + '%;right:' + rightPct + '%;"></div>' +
+                '</div>' +
+                '<div class="daily-max">' + dMax + '°</div>' +
+              '</div>';
+          }
+          elDailyList.innerHTML = dailyHtml;
+        }
+
+        return true;
+      }
+
+      function fetchWeather(force) {
+        var proxyUrl = '/api/weather?t=' + new Date().getTime() + (force ? '&force=1' : '');
+        var xhr = new XMLHttpRequest();
+
+        elWeatherDesc.innerHTML = '更新中...';
+        xhr.open('GET', proxyUrl, true);
+        xhr.timeout = 8000;
+
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) {
+            return;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              if (renderWeather(JSON.parse(xhr.responseText))) {
+                return;
+              }
+            } catch (e) {}
+          }
+          elWeatherDesc.innerHTML = '離線或無法連線';
+        };
+
+        xhr.ontimeout = function () {
+          elWeatherDesc.innerHTML = '連線逾時';
+        };
+
+        xhr.onerror = function () {
+          elWeatherDesc.innerHTML = '無法取得天氣';
+        };
+
+        try {
+          xhr.send();
+        } catch (e) {
+          elWeatherDesc.innerHTML = '無法發送請求';
+        }
+      }
+
+      function renderNotes(notes) {
+        if (!notes || notes.length === 0) {
+          elNotesList.innerHTML = '<div class="notes-empty">目前沒有待辦事項，用手機或 iPad 新增一筆吧！</div>';
+          return;
+        }
+        var html = '';
+        var i;
+        for (i = 0; i < notes.length; i++) {
+          var n = notes[i];
+          var itemClass = n.done ? 'note-item is-done' : 'note-item';
+          var checkMark = n.done ? '&#10003;' : '';
+          html +=
+            '<div class="' + itemClass + '">' +
+              '<div class="note-left" data-action="toggle" data-id="' + n.id + '">' +
+                '<span class="note-check">' + checkMark + '</span>' +
+                '<span class="note-text">' + escapeHtml(n.text) + '</span>' +
+              '</div>' +
+              '<button type="button" class="note-del-btn" data-action="delete" data-id="' + n.id + '">&times;</button>' +
+            '</div>';
+        }
+        elNotesList.innerHTML = html;
+      }
+
+      function loadNotes() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/notes?t=' + new Date().getTime(), true);
+        xhr.timeout = 5000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) {
+            return;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              renderNotes(data.notes || []);
+            } catch (e) {}
+          }
+        };
+        try {
+          xhr.send();
+        } catch (e) {}
+      }
+
+      function postNoteAction(payload) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/notes', true);
+        xhr.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
+        xhr.timeout = 5000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) {
+            return;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              renderNotes(data.notes || []);
+            } catch (e) {}
+          }
+        };
+        try {
+          xhr.send(JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function submitNewNote() {
+        var text = elNoteInput.value.replace(/^\s+|\s+$/g, '');
+        if (!text) {
+          return;
+        }
+        elNoteInput.value = '';
+        postNoteAction({ action: 'add', text: text });
+      }
+
+      elBtnNoteAdd.addEventListener('click', submitNewNote);
+
+      elNoteInput.addEventListener('keydown', function (e) {
+        var key = e.keyCode || e.which;
+        if (key === 13) {
+          submitNewNote();
+        }
+      });
+
+      elBtnClearDone.addEventListener('click', function () {
+        postNoteAction({ action: 'clear_done' });
+      });
+
+      elNotesList.addEventListener('click', function (e) {
+        var target = e.target || e.srcElement;
+        while (target && target !== elNotesList) {
+          var action = target.getAttribute('data-action');
+          var idStr = target.getAttribute('data-id');
+          if (action && idStr) {
+            postNoteAction({ action: action, id: Number(idStr) });
+            return;
+          }
+          target = target.parentNode;
+        }
+      });
+
+      elBtnFormat.addEventListener('click', function () {
+        use24Hour = !use24Hour;
+        savePref('oldipad_24h', use24Hour ? 'true' : 'false');
+        updateControlLabels();
+        updateClock();
+      });
+
+      elBtnTheme.addEventListener('click', function () {
+        useLightTheme = !useLightTheme;
+        savePref('oldipad_theme', useLightTheme ? 'light' : 'dark');
+        document.body.className = useLightTheme ? 'theme-light' : '';
+        updateControlLabels();
+      });
+
+      elBtnWeatherRefresh.addEventListener('click', function () {
+        fetchWeather(true);
+      });
+
+      var elFxUpdated = document.getElementById('fx-updated');
+      var elFxRateMain = document.getElementById('fx-rate-main');
+      var elFxRateSub = document.getElementById('fx-rate-sub');
+      var elFxRateTwd = document.getElementById('fx-rate-twd');
+      var elFxRateTwdSub = document.getElementById('fx-rate-twd-sub');
+      var elBtnFxRefresh = document.getElementById('btn-fx-refresh');
+
+      function fetchExchangeRate(force) {
+        elFxUpdated.textContent = '更新中...';
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/fx?t=' + new Date().getTime() + (force ? '&force=1' : ''), true);
+        xhr.timeout = 10000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) {
+            return;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              if (data && data.rates && typeof data.rates.TWD === 'number') {
+                var rate = data.rates.TWD;
+                var invRate = 1 / rate;
+                elFxRateMain.textContent = '1 JPY = ' + rate.toFixed(4) + ' TWD';
+                elFxRateSub.textContent = '100 日圓 ≈ ' + (rate * 100).toFixed(2) + ' 台幣';
+                elFxRateTwd.textContent = '1 TWD = ' + invRate.toFixed(4) + ' JPY';
+                elFxRateTwdSub.textContent = '1000 台幣 ≈ ' + Math.round(invRate * 1000) + ' 日圓';
+                var now = new Date();
+                var hh = now.getHours() < 10 ? '0' + now.getHours() : '' + now.getHours();
+                var mm = now.getMinutes() < 10 ? '0' + now.getMinutes() : '' + now.getMinutes();
+                elFxUpdated.textContent = hh + ':' + mm + ' 更新';
+                return;
+              }
+            } catch (e) {}
+          }
+          elFxUpdated.textContent = '匯率讀取失敗';
+        };
+        xhr.onerror = function () {
+          elFxUpdated.textContent = '網路連線失敗';
+        };
+        xhr.ontimeout = function () {
+          elFxUpdated.textContent = '讀取逾時';
+        };
+        xhr.send();
+      }
+
+      elBtnFxRefresh.addEventListener('click', function () {
+        fetchExchangeRate(true);
+      });
+
+      function getDynamicIntervalMs() {
+        var h = new Date().getHours();
+        if (h >= 20 || h < 8) {
+          return 6 * 60 * 60 * 1000;
+        }
+        return 30 * 60 * 1000;
+      }
+
+      function scheduleNextWeather() {
+        setTimeout(function () {
+          fetchWeather(false);
+          scheduleNextWeather();
+        }, getDynamicIntervalMs());
+      }
+
+      function scheduleNextFx() {
+        setTimeout(function () {
+          fetchExchangeRate(false);
+          scheduleNextFx();
+        }, getDynamicIntervalMs());
+      }
+
+      applyPreferences();
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      fetchWeather(false);
+      scheduleNextWeather();
+
+      fetchExchangeRate(false);
+      scheduleNextFx();
+
+      loadNotes();
+      setInterval(loadNotes, 10000);
+    })();
+  </script>
+</body>
+</html>
