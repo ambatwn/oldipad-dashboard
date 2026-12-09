@@ -1460,8 +1460,12 @@
         return true;
       }
 
+      var isStaticHost = window.location.hostname.indexOf('github.io') !== -1;
+
       function fetchWeather(force) {
-        var proxyUrl = '/api/weather?t=' + new Date().getTime() + (force ? '&force=1' : '');
+        var proxyUrl = isStaticHost
+          ? ('data/weather.json?t=' + new Date().getTime())
+          : ('/api/weather?t=' + new Date().getTime() + (force ? '&force=1' : ''));
         var xhr = new XMLHttpRequest();
 
         elWeatherDesc.innerHTML = '更新中...';
@@ -1520,7 +1524,30 @@
         elNotesList.innerHTML = html;
       }
 
+      function getLocalNotes() {
+        try {
+          var raw = localStorage.getItem('oldipad_notes');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.length >= 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return [{ id: 1, text: '目前為單機模式（存於本機瀏覽器）', done: false }];
+      }
+
+      function saveLocalNotes(notes) {
+        try {
+          localStorage.setItem('oldipad_notes', JSON.stringify(notes));
+        } catch (e) {}
+      }
+
       function loadNotes() {
+        if (isStaticHost) {
+          renderNotes(getLocalNotes());
+          return;
+        }
         var xhr = new XMLHttpRequest();
         xhr.open('GET', '/api/notes?t=' + new Date().getTime(), true);
         xhr.timeout = 5000;
@@ -1541,6 +1568,46 @@
       }
 
       function postNoteAction(payload) {
+        if (isStaticHost) {
+          var notes = getLocalNotes();
+          var action = payload.action;
+          var i;
+          if (action === 'add' && payload.text) {
+            var maxId = 0;
+            for (i = 0; i < notes.length; i++) {
+              if (notes[i].id > maxId) {
+                maxId = notes[i].id;
+              }
+            }
+            notes.unshift({ id: maxId + 1, text: payload.text, done: false });
+          } else if (action === 'toggle') {
+            for (i = 0; i < notes.length; i++) {
+              if (notes[i].id === payload.id) {
+                notes[i].done = !notes[i].done;
+                break;
+              }
+            }
+          } else if (action === 'delete') {
+            var nextNotes = [];
+            for (i = 0; i < notes.length; i++) {
+              if (notes[i].id !== payload.id) {
+                nextNotes.push(notes[i]);
+              }
+            }
+            notes = nextNotes;
+          } else if (action === 'clear_done') {
+            var activeNotes = [];
+            for (i = 0; i < notes.length; i++) {
+              if (!notes[i].done) {
+                activeNotes.push(notes[i]);
+              }
+            }
+            notes = activeNotes;
+          }
+          saveLocalNotes(notes);
+          renderNotes(notes);
+          return;
+        }
         var xhr = new XMLHttpRequest();
         xhr.open('POST', '/api/notes', true);
         xhr.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
@@ -1623,8 +1690,11 @@
 
       function fetchExchangeRate(force) {
         elFxUpdated.textContent = '更新中...';
+        var fxUrl = isStaticHost
+          ? ('data/fx.json?t=' + new Date().getTime())
+          : ('/api/fx?t=' + new Date().getTime() + (force ? '&force=1' : ''));
         var xhr = new XMLHttpRequest();
-        xhr.open('GET', '/api/fx?t=' + new Date().getTime() + (force ? '&force=1' : ''), true);
+        xhr.open('GET', fxUrl, true);
         xhr.timeout = 10000;
         xhr.onreadystatechange = function () {
           if (xhr.readyState !== 4) {
