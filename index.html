@@ -207,7 +207,7 @@
     }
 
     .clock-hm {
-      font-size: 148px;
+      font-size: 136px;
       font-weight: 800;
       line-height: 0.94;
       letter-spacing: 4px;
@@ -812,7 +812,7 @@
         margin-bottom: 16px;
       }
       .clock-hm {
-        font-size: 116px;
+        font-size: 108px;
         letter-spacing: 4px;
       }
       .calendar-card,
@@ -831,7 +831,6 @@
       <span id="greeting-text">GOOD EVENING</span>
     </div>
     <div class="controls">
-      <button type="button" class="pill-btn" id="btn-format">24H</button>
       <button type="button" class="pill-btn" id="btn-theme">淺色模式</button>
     </div>
   </div>
@@ -840,7 +839,6 @@
     <div class="col-left">
       <div class="card clock-card">
         <div class="clock-row">
-          <span class="clock-ampm" id="clock-ampm" style="display: none;">AM</span>
           <span class="clock-hm" id="clock-hm">--:--</span>
         </div>
         <div class="date-row">
@@ -934,16 +932,13 @@
       var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
       var SHORT_WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       var MONTH_NAMES = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
-      var use24Hour = true;
       var useLightTheme = false;
       var lastRenderedDayKey = '';
 
       var elGreeting = document.getElementById('greeting-text');
-      var elClockAmPm = document.getElementById('clock-ampm');
       var elClockHm = document.getElementById('clock-hm');
       var elDateText = document.getElementById('date-text');
       var elWeekdayBadge = document.getElementById('weekday-badge');
-      var elBtnFormat = document.getElementById('btn-format');
       var elBtnTheme = document.getElementById('btn-theme');
       var elBtnWeatherRefresh = document.getElementById('btn-weather-refresh');
       var elWeatherIcon = document.getElementById('weather-icon');
@@ -989,12 +984,8 @@
       }
 
       function applyPreferences() {
-        var savedFormat = loadPref('oldipad_24h');
         var savedTheme = loadPref('oldipad_theme');
 
-        if (savedFormat === 'false') {
-          use24Hour = false;
-        }
         if (savedTheme === 'light') {
           useLightTheme = true;
         }
@@ -1004,7 +995,6 @@
       }
 
       function updateControlLabels() {
-        elBtnFormat.innerHTML = use24Hour ? '24H' : '12H';
         elBtnTheme.innerHTML = useLightTheme ? '深色模式' : '淺色模式';
       }
 
@@ -1176,19 +1166,7 @@
 
         elGreeting.innerHTML = getGreeting(hours);
 
-        if (use24Hour) {
-          elClockAmPm.style.display = 'none';
-          elClockHm.innerHTML = pad2(hours) + ':' + pad2(minutes);
-        } else {
-          var ampm = hours >= 12 ? 'PM' : 'AM';
-          var h12 = hours % 12;
-          if (h12 === 0) {
-            h12 = 12;
-          }
-          elClockAmPm.style.display = 'inline';
-          elClockAmPm.innerHTML = ampm;
-          elClockHm.innerHTML = pad2(h12) + ':' + pad2(minutes);
-        }
+        elClockHm.innerHTML = pad2(hours) + ':' + pad2(minutes);
 
         var dayKey = year + '-' + month + '-' + date;
         if (dayKey !== cachedLunarDayKey) {
@@ -1397,13 +1375,6 @@
           elWeatherDesc.innerHTML = '無法發送請求';
         }
       }
-
-      elBtnFormat.addEventListener('click', function () {
-        use24Hour = !use24Hour;
-        savePref('oldipad_24h', use24Hour ? 'true' : 'false');
-        updateControlLabels();
-        updateClock();
-      });
 
       elBtnTheme.addEventListener('click', function () {
         useLightTheme = !useLightTheme;
