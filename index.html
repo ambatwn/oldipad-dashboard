@@ -133,8 +133,8 @@
     }
 
     .col-left {
-      -webkit-flex: 1.28;
-      flex: 1.28;
+      -webkit-flex: 1.12;
+      flex: 1.12;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -174,7 +174,7 @@
       -webkit-flex: 1;
       flex: 1;
       margin-bottom: 16px;
-      padding: 24px 26px;
+      padding: 22px 28px;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -190,6 +190,8 @@
       flex-direction: row;
       -webkit-align-items: baseline;
       align-items: baseline;
+      -webkit-justify-content: center;
+      justify-content: center;
     }
 
     .clock-ampm {
@@ -205,10 +207,10 @@
     }
 
     .clock-hm {
-      font-size: 164px;
+      font-size: 136px;
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: 8px;
+      line-height: 0.96;
+      letter-spacing: 2px;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
@@ -664,93 +666,82 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 6px 14px rgba(37, 99, 235, 0.35);
     }
 
-    /* 匯率區塊（日幣 / 台幣、美金 / 台幣） */
+    /* 匯率區塊（JPY 與 USD 雙欄並排） */
     .fx-card {
       margin-bottom: 0;
-      padding: 18px 20px;
+      padding: 16px 20px;
     }
 
-    .fx-body {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
-      margin-top: 10px;
-    }
-
-    .fx-row {
+    .fx-grid {
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: row;
       flex-direction: row;
-      -webkit-align-items: baseline;
-      align-items: baseline;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
-    }
-
-    .fx-row-sub {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .fx-row-group {
       margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    body.theme-light .fx-row-sub {
-      border-top-color: rgba(28, 27, 24, 0.08);
+    .fx-box {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 12px 14px;
     }
 
-    body.theme-light .fx-row-group {
-      border-top-color: rgba(28, 27, 24, 0.16);
+    .fx-box-first {
+      margin-right: 12px;
     }
 
-    .fx-rate-jpy {
-      font-size: 24px;
+    body.theme-light .fx-box {
+      background-color: rgba(28, 27, 24, 0.03);
+      border: 1px solid rgba(28, 27, 24, 0.08);
+    }
+
+    .fx-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    body.theme-light .fx-box-label {
+      color: #6b7280;
+    }
+
+    .fx-rate-main {
+      font-size: 22px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       color: #f59e0b;
+      margin-bottom: 4px;
     }
 
-    body.theme-light .fx-rate-jpy {
+    body.theme-light .fx-rate-main {
       color: #d97706;
     }
 
-    .fx-rate-twd {
-      font-size: 24px;
-      font-weight: 700;
+    .fx-rate-inv {
+      font-size: 14px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      color: #60a5fa;
+      color: #d1d5db;
     }
 
-    body.theme-light .fx-rate-twd {
-      color: #2563eb;
-    }
-
-    .fx-rate-usd {
-      font-size: 24px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      color: #4ade80;
-    }
-
-    body.theme-light .fx-rate-usd {
-      color: #16a34a;
+    body.theme-light .fx-rate-inv {
+      color: #374151;
     }
 
     .fx-rate-sub {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       white-space: nowrap;
-      margin-left: 8px;
       color: #9ca3af;
+      margin-top: 4px;
     }
 
     body.theme-light .fx-rate-sub {
@@ -773,8 +764,16 @@
         margin-bottom: 16px;
       }
       .clock-hm {
-        font-size: 116px;
-        letter-spacing: 4px;
+        font-size: 108px;
+        letter-spacing: 2px;
+      }
+      .fx-grid {
+        -webkit-flex-direction: column;
+        flex-direction: column;
+      }
+      .fx-box-first {
+        margin-right: 0;
+        margin-bottom: 10px;
       }
     }
   </style>
@@ -857,27 +856,23 @@
       <div class="card fx-card">
         <div class="card-head">
           <div>
-            <span class="card-kicker">匯率換算 (JPY / USD / TWD)</span>
+            <span class="card-kicker">即時匯率</span>
             <span class="weather-sub" id="fx-updated">讀取中...</span>
           </div>
           <button type="button" class="small-btn" id="btn-fx-refresh">重新整理</button>
         </div>
-        <div class="fx-body">
-          <div class="fx-row">
-            <div class="fx-rate-jpy" id="fx-rate-main">1 JPY = -- TWD</div>
+        <div class="fx-grid">
+          <div class="fx-box fx-box-first">
+            <div class="fx-box-label">日圓 / 台幣 (JPY)</div>
+            <div class="fx-rate-main" id="fx-rate-main">1 JPY = -- TWD</div>
+            <div class="fx-rate-inv" id="fx-rate-twd">1 TWD = -- JPY</div>
             <div class="fx-rate-sub" id="fx-rate-sub">100 日圓 ≈ -- 台幣</div>
           </div>
-          <div class="fx-row fx-row-sub">
-            <div class="fx-rate-twd" id="fx-rate-twd">1 TWD = -- JPY</div>
-            <div class="fx-rate-sub" id="fx-rate-twd-sub">1000 台幣 ≈ -- 日圓</div>
-          </div>
-          <div class="fx-row fx-row-group">
-            <div class="fx-rate-usd" id="fx-rate-usd">1 USD = -- TWD</div>
+          <div class="fx-box">
+            <div class="fx-box-label">美元 / 台幣 (USD)</div>
+            <div class="fx-rate-main" id="fx-rate-usd">1 USD = -- TWD</div>
+            <div class="fx-rate-inv" id="fx-rate-twd-usd">1 TWD = -- USD</div>
             <div class="fx-rate-sub" id="fx-rate-usd-sub">100 美元 ≈ -- 台幣</div>
-          </div>
-          <div class="fx-row fx-row-sub">
-            <div class="fx-rate-twd" id="fx-rate-twd-usd">1 TWD = -- USD</div>
-            <div class="fx-rate-sub" id="fx-rate-twd-usd-sub">1000 台幣 ≈ -- 美元</div>
           </div>
         </div>
       </div>
@@ -1375,11 +1370,9 @@
       var elFxRateMain = document.getElementById('fx-rate-main');
       var elFxRateSub = document.getElementById('fx-rate-sub');
       var elFxRateTwd = document.getElementById('fx-rate-twd');
-      var elFxRateTwdSub = document.getElementById('fx-rate-twd-sub');
       var elFxRateUsd = document.getElementById('fx-rate-usd');
       var elFxRateUsdSub = document.getElementById('fx-rate-usd-sub');
       var elFxRateTwdUsd = document.getElementById('fx-rate-twd-usd');
-      var elFxRateTwdUsdSub = document.getElementById('fx-rate-twd-usd-sub');
       var elBtnFxRefresh = document.getElementById('btn-fx-refresh');
 
       function fetchExchangeRate(force) {
@@ -1401,16 +1394,14 @@
                 var rate = data.rates.TWD;
                 var invRate = 1 / rate;
                 elFxRateMain.textContent = '1 JPY = ' + rate.toFixed(4) + ' TWD';
-                elFxRateSub.textContent = '100 日圓 ≈ ' + (rate * 100).toFixed(2) + ' 台幣';
                 elFxRateTwd.textContent = '1 TWD = ' + invRate.toFixed(4) + ' JPY';
-                elFxRateTwdSub.textContent = '1000 台幣 ≈ ' + Math.round(invRate * 1000) + ' 日圓';
+                elFxRateSub.textContent = '100 日圓 ≈ ' + (rate * 100).toFixed(2) + ' 台幣';
                 if (typeof data.rates.USD === 'number' && data.rates.USD > 0) {
                   var usdToTwd = rate / data.rates.USD;
                   var twdToUsd = data.rates.USD / rate;
                   elFxRateUsd.textContent = '1 USD = ' + usdToTwd.toFixed(2) + ' TWD';
-                  elFxRateUsdSub.textContent = '100 美元 ≈ ' + Math.round(usdToTwd * 100) + ' 台幣';
                   elFxRateTwdUsd.textContent = '1 TWD = ' + twdToUsd.toFixed(4) + ' USD';
-                  elFxRateTwdUsdSub.textContent = '1000 台幣 ≈ ' + (twdToUsd * 1000).toFixed(2) + ' 美元';
+                  elFxRateUsdSub.textContent = '100 美元 ≈ ' + Math.round(usdToTwd * 100) + ' 台幣';
                 }
                 var now = new Date();
                 var hh = now.getHours() < 10 ? '0' + now.getHours() : '' + now.getHours();
