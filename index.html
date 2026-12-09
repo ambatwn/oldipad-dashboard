@@ -261,10 +261,27 @@
     }
 
     .date-text {
-      font-size: 18px;
       font-weight: 600;
       letter-spacing: 0.5px;
       color: #d0d5df;
+    }
+
+    .date-line-main {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .date-line-lunar {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 4px;
+      color: #f59e0b;
+    }
+
+    body.theme-light .date-line-lunar {
+      color: #d97706;
     }
 
     body.theme-light .date-text {
@@ -272,10 +289,10 @@
     }
 
     .weekday-badge {
-      font-size: 13px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: 1px;
-      padding: 4px 12px;
+      padding: 8px 18px;
       border-radius: 999px;
       background-color: rgba(147, 197, 253, 0.14);
       color: #93c5fd;
@@ -1178,7 +1195,7 @@
           cachedLunarDayKey = dayKey;
           cachedLunarStr = getLunarDateStr(year, month, date);
         }
-        elDateText.innerHTML = year + ' 年 ' + (month + 1) + ' 月 ' + date + ' 日' + (cachedLunarStr ? ' ・ ' + cachedLunarStr : '');
+        elDateText.innerHTML = '<div class="date-line-main">' + year + ' 年 ' + (month + 1) + ' 月 ' + date + ' 日</div>' + (cachedLunarStr ? '<div class="date-line-lunar">' + cachedLunarStr + '</div>' : '');
         elWeekdayBadge.innerHTML = weekday;
 
         if (dayKey !== lastRenderedDayKey) {
