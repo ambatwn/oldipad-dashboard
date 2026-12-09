@@ -169,10 +169,12 @@
       box-shadow: 0 14px 34px rgba(45, 38, 24, 0.07);
     }
 
-    /* 時鐘區塊（字體加粗更清晰） */
+    /* 時鐘區塊（字體加粗更清晰，佔用左欄上方多餘空間） */
     .clock-card {
+      -webkit-flex: 1;
+      flex: 1;
       margin-bottom: 16px;
-      padding: 20px 24px;
+      padding: 24px 26px;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -203,10 +205,10 @@
     }
 
     .clock-hm {
-      font-size: 140px;
+      font-size: 164px;
       font-weight: 800;
       line-height: 0.94;
-      letter-spacing: 6px;
+      letter-spacing: 8px;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
@@ -286,6 +288,7 @@
     .weather-card {
       -webkit-flex: 1;
       flex: 1;
+      margin-bottom: 16px;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -549,7 +552,7 @@
 
     /* 月曆區塊（今日日期更醒目） */
     .calendar-card {
-      margin-bottom: 16px;
+      margin-bottom: 0;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -661,10 +664,10 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 6px 14px rgba(37, 99, 235, 0.35);
     }
 
-    /* 日幣 / 台幣匯率區塊 */
+    /* 匯率區塊（日幣 / 台幣、美金 / 台幣） */
     .fx-card {
-      margin-bottom: 14px;
-      padding: 14px 18px;
+      margin-bottom: 0;
+      padding: 18px 20px;
     }
 
     .fx-body {
@@ -672,7 +675,7 @@
       display: flex;
       -webkit-flex-direction: column;
       flex-direction: column;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .fx-row {
@@ -686,30 +689,40 @@
       justify-content: space-between;
     }
 
-    .fx-row-twd {
-      margin-top: 6px;
-      padding-top: 6px;
+    .fx-row-sub {
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    body.theme-light .fx-row-twd {
+    .fx-row-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    body.theme-light .fx-row-sub {
       border-top-color: rgba(28, 27, 24, 0.08);
     }
 
-    .fx-rate-main {
-      font-size: 22px;
+    body.theme-light .fx-row-group {
+      border-top-color: rgba(28, 27, 24, 0.16);
+    }
+
+    .fx-rate-jpy {
+      font-size: 24px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       color: #f59e0b;
     }
 
-    body.theme-light .fx-rate-main {
+    body.theme-light .fx-rate-jpy {
       color: #d97706;
     }
 
     .fx-rate-twd {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -720,8 +733,20 @@
       color: #2563eb;
     }
 
+    .fx-rate-usd {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #4ade80;
+    }
+
+    body.theme-light .fx-rate-usd {
+      color: #16a34a;
+    }
+
     .fx-rate-sub {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
       margin-left: 8px;
@@ -730,166 +755,6 @@
 
     body.theme-light .fx-rate-sub {
       color: #6b7280;
-    }
-
-    /* 便利貼 / 待辦區塊 */
-    .notes-card {
-      -webkit-flex: 1;
-      flex: 1;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
-      min-height: 0;
-      padding: 14px 16px;
-    }
-
-    .notes-input-row {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: row;
-      flex-direction: row;
-      margin-top: 8px;
-      margin-bottom: 8px;
-    }
-
-    .notes-input {
-      -webkit-flex: 1;
-      flex: 1;
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 13px;
-      color: #f4f2ed;
-      outline: none;
-      margin-right: 8px;
-      -webkit-appearance: none;
-    }
-
-    body.theme-light .notes-input {
-      background-color: rgba(28, 27, 24, 0.04);
-      border: 1px solid rgba(28, 27, 24, 0.12);
-      color: #1c1b18;
-    }
-
-    .notes-add-btn {
-      background-color: #f59e0b;
-      color: #111318;
-      border: none;
-      border-radius: 12px;
-      padding: 0 15px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    body.theme-light .notes-add-btn {
-      background-color: #1c1b18;
-      color: #ffffff;
-    }
-
-    .notes-list {
-      -webkit-flex: 1;
-      flex: 1;
-      max-height: 180px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .note-item {
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: row;
-      flex-direction: row;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
-      padding: 8px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    body.theme-light .note-item {
-      border-bottom: 1px solid rgba(28, 27, 24, 0.06);
-    }
-
-    .note-left {
-      -webkit-flex: 1;
-      flex: 1;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-direction: row;
-      flex-direction: row;
-      -webkit-align-items: center;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .note-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-      margin-right: 10px;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-justify-content: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #111318;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
-    }
-
-    body.theme-light .note-check {
-      border: 1.5px solid rgba(28, 27, 24, 0.28);
-      color: #ffffff;
-    }
-
-    .note-item.is-done .note-check {
-      background-color: #4ade80;
-      border-color: #4ade80;
-    }
-
-    body.theme-light .note-item.is-done .note-check {
-      background-color: #16a34a;
-      border-color: #16a34a;
-    }
-
-    .note-text {
-      font-size: 14px;
-      line-height: 1.35;
-      color: #e2e6ee;
-      word-break: break-word;
-    }
-
-    body.theme-light .note-text {
-      color: #2f2d28;
-    }
-
-    .note-item.is-done .note-text {
-      text-decoration: line-through;
-      color: #6b7280;
-    }
-
-    .note-del-btn {
-      background-color: transparent;
-      border: none;
-      color: #6b7280;
-      font-size: 16px;
-      padding: 4px 8px;
-      margin-left: 6px;
-      cursor: pointer;
-    }
-
-    .notes-empty {
-      font-size: 13px;
-      color: #6b7280;
-      text-align: center;
-      padding: 16px 0;
     }
 
     /* 直向 iPad 與手機版面調整 */
@@ -908,11 +773,8 @@
         margin-bottom: 16px;
       }
       .clock-hm {
-        font-size: 104px;
+        font-size: 116px;
         letter-spacing: 4px;
-      }
-      .notes-card {
-        min-height: 160px;
       }
     }
   </style>
@@ -942,6 +804,29 @@
         </div>
       </div>
 
+      <div class="card calendar-card">
+        <div class="cal-head">
+          <span class="cal-month" id="cal-month">-- 月</span>
+          <span class="cal-year" id="cal-year">----</span>
+        </div>
+        <table class="cal-table">
+          <thead>
+            <tr>
+              <th>日</th>
+              <th>一</th>
+              <th>二</th>
+              <th>三</th>
+              <th>四</th>
+              <th>五</th>
+              <th>六</th>
+            </tr>
+          </thead>
+          <tbody id="cal-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-right">
       <div class="card weather-card">
         <div class="card-head">
           <div>
@@ -968,61 +853,32 @@
 
         <div class="daily-list" id="daily-list"></div>
       </div>
-    </div>
-
-    <div class="col-right">
-      <div class="card calendar-card">
-        <div class="cal-head">
-          <span class="cal-month" id="cal-month">-- 月</span>
-          <span class="cal-year" id="cal-year">----</span>
-        </div>
-        <table class="cal-table">
-          <thead>
-            <tr>
-              <th>日</th>
-              <th>一</th>
-              <th>二</th>
-              <th>三</th>
-              <th>四</th>
-              <th>五</th>
-              <th>六</th>
-            </tr>
-          </thead>
-          <tbody id="cal-body"></tbody>
-        </table>
-      </div>
 
       <div class="card fx-card">
         <div class="card-head">
           <div>
-            <span class="card-kicker">日幣 / 台幣匯率</span>
+            <span class="card-kicker">匯率換算 (JPY / USD / TWD)</span>
             <span class="weather-sub" id="fx-updated">讀取中...</span>
           </div>
           <button type="button" class="small-btn" id="btn-fx-refresh">重新整理</button>
         </div>
         <div class="fx-body">
           <div class="fx-row">
-            <div class="fx-rate-main" id="fx-rate-main">1 JPY = -- TWD</div>
+            <div class="fx-rate-jpy" id="fx-rate-main">1 JPY = -- TWD</div>
             <div class="fx-rate-sub" id="fx-rate-sub">100 日圓 ≈ -- 台幣</div>
           </div>
-          <div class="fx-row fx-row-twd">
+          <div class="fx-row fx-row-sub">
             <div class="fx-rate-twd" id="fx-rate-twd">1 TWD = -- JPY</div>
             <div class="fx-rate-sub" id="fx-rate-twd-sub">1000 台幣 ≈ -- 日圓</div>
           </div>
-        </div>
-      </div>
-
-      <div class="card notes-card">
-        <div class="card-head">
-          <span class="card-kicker">NOTES &amp; TODO</span>
-          <button type="button" class="small-btn" id="btn-clear-done">清除已完成</button>
-        </div>
-        <div class="notes-input-row">
-          <input type="text" class="notes-input" id="note-input" placeholder="輸入待辦或便利貼...">
-          <button type="button" class="notes-add-btn" id="btn-note-add">新增</button>
-        </div>
-        <div class="notes-list" id="notes-list">
-          <div class="notes-empty">讀取中...</div>
+          <div class="fx-row fx-row-group">
+            <div class="fx-rate-usd" id="fx-rate-usd">1 USD = -- TWD</div>
+            <div class="fx-rate-sub" id="fx-rate-usd-sub">100 美元 ≈ -- 台幣</div>
+          </div>
+          <div class="fx-row fx-row-sub">
+            <div class="fx-rate-twd" id="fx-rate-twd-usd">1 TWD = -- USD</div>
+            <div class="fx-rate-sub" id="fx-rate-twd-usd-sub">1000 台幣 ≈ -- 美元</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1055,10 +911,6 @@
       var elCalMonth = document.getElementById('cal-month');
       var elCalYear = document.getElementById('cal-year');
       var elCalBody = document.getElementById('cal-body');
-      var elNoteInput = document.getElementById('note-input');
-      var elBtnNoteAdd = document.getElementById('btn-note-add');
-      var elBtnClearDone = document.getElementById('btn-clear-done');
-      var elNotesList = document.getElementById('notes-list');
 
       function pad2(num) {
         return num < 10 ? '0' + num : String(num);
@@ -1501,168 +1353,6 @@
         }
       }
 
-      function renderNotes(notes) {
-        if (!notes || notes.length === 0) {
-          elNotesList.innerHTML = '<div class="notes-empty">目前沒有待辦事項，用手機或 iPad 新增一筆吧！</div>';
-          return;
-        }
-        var html = '';
-        var i;
-        for (i = 0; i < notes.length; i++) {
-          var n = notes[i];
-          var itemClass = n.done ? 'note-item is-done' : 'note-item';
-          var checkMark = n.done ? '&#10003;' : '';
-          html +=
-            '<div class="' + itemClass + '">' +
-              '<div class="note-left" data-action="toggle" data-id="' + n.id + '">' +
-                '<span class="note-check">' + checkMark + '</span>' +
-                '<span class="note-text">' + escapeHtml(n.text) + '</span>' +
-              '</div>' +
-              '<button type="button" class="note-del-btn" data-action="delete" data-id="' + n.id + '">&times;</button>' +
-            '</div>';
-        }
-        elNotesList.innerHTML = html;
-      }
-
-      function getLocalNotes() {
-        try {
-          var raw = localStorage.getItem('oldipad_notes');
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && parsed.length >= 0) {
-              return parsed;
-            }
-          }
-        } catch (e) {}
-        return [{ id: 1, text: '目前為單機模式（存於本機瀏覽器）', done: false }];
-      }
-
-      function saveLocalNotes(notes) {
-        try {
-          localStorage.setItem('oldipad_notes', JSON.stringify(notes));
-        } catch (e) {}
-      }
-
-      function loadNotes() {
-        if (isStaticHost) {
-          renderNotes(getLocalNotes());
-          return;
-        }
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', '/api/notes?t=' + new Date().getTime(), true);
-        xhr.timeout = 5000;
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) {
-            return;
-          }
-          if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-              var data = JSON.parse(xhr.responseText);
-              renderNotes(data.notes || []);
-            } catch (e) {}
-          }
-        };
-        try {
-          xhr.send();
-        } catch (e) {}
-      }
-
-      function postNoteAction(payload) {
-        if (isStaticHost) {
-          var notes = getLocalNotes();
-          var action = payload.action;
-          var i;
-          if (action === 'add' && payload.text) {
-            var maxId = 0;
-            for (i = 0; i < notes.length; i++) {
-              if (notes[i].id > maxId) {
-                maxId = notes[i].id;
-              }
-            }
-            notes.unshift({ id: maxId + 1, text: payload.text, done: false });
-          } else if (action === 'toggle') {
-            for (i = 0; i < notes.length; i++) {
-              if (notes[i].id === payload.id) {
-                notes[i].done = !notes[i].done;
-                break;
-              }
-            }
-          } else if (action === 'delete') {
-            var nextNotes = [];
-            for (i = 0; i < notes.length; i++) {
-              if (notes[i].id !== payload.id) {
-                nextNotes.push(notes[i]);
-              }
-            }
-            notes = nextNotes;
-          } else if (action === 'clear_done') {
-            var activeNotes = [];
-            for (i = 0; i < notes.length; i++) {
-              if (!notes[i].done) {
-                activeNotes.push(notes[i]);
-              }
-            }
-            notes = activeNotes;
-          }
-          saveLocalNotes(notes);
-          renderNotes(notes);
-          return;
-        }
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', '/api/notes', true);
-        xhr.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
-        xhr.timeout = 5000;
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) {
-            return;
-          }
-          if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-              var data = JSON.parse(xhr.responseText);
-              renderNotes(data.notes || []);
-            } catch (e) {}
-          }
-        };
-        try {
-          xhr.send(JSON.stringify(payload));
-        } catch (e) {}
-      }
-
-      function submitNewNote() {
-        var text = elNoteInput.value.replace(/^\s+|\s+$/g, '');
-        if (!text) {
-          return;
-        }
-        elNoteInput.value = '';
-        postNoteAction({ action: 'add', text: text });
-      }
-
-      elBtnNoteAdd.addEventListener('click', submitNewNote);
-
-      elNoteInput.addEventListener('keydown', function (e) {
-        var key = e.keyCode || e.which;
-        if (key === 13) {
-          submitNewNote();
-        }
-      });
-
-      elBtnClearDone.addEventListener('click', function () {
-        postNoteAction({ action: 'clear_done' });
-      });
-
-      elNotesList.addEventListener('click', function (e) {
-        var target = e.target || e.srcElement;
-        while (target && target !== elNotesList) {
-          var action = target.getAttribute('data-action');
-          var idStr = target.getAttribute('data-id');
-          if (action && idStr) {
-            postNoteAction({ action: action, id: Number(idStr) });
-            return;
-          }
-          target = target.parentNode;
-        }
-      });
-
       elBtnFormat.addEventListener('click', function () {
         use24Hour = !use24Hour;
         savePref('oldipad_24h', use24Hour ? 'true' : 'false');
@@ -1686,6 +1376,10 @@
       var elFxRateSub = document.getElementById('fx-rate-sub');
       var elFxRateTwd = document.getElementById('fx-rate-twd');
       var elFxRateTwdSub = document.getElementById('fx-rate-twd-sub');
+      var elFxRateUsd = document.getElementById('fx-rate-usd');
+      var elFxRateUsdSub = document.getElementById('fx-rate-usd-sub');
+      var elFxRateTwdUsd = document.getElementById('fx-rate-twd-usd');
+      var elFxRateTwdUsdSub = document.getElementById('fx-rate-twd-usd-sub');
       var elBtnFxRefresh = document.getElementById('btn-fx-refresh');
 
       function fetchExchangeRate(force) {
@@ -1710,6 +1404,14 @@
                 elFxRateSub.textContent = '100 日圓 ≈ ' + (rate * 100).toFixed(2) + ' 台幣';
                 elFxRateTwd.textContent = '1 TWD = ' + invRate.toFixed(4) + ' JPY';
                 elFxRateTwdSub.textContent = '1000 台幣 ≈ ' + Math.round(invRate * 1000) + ' 日圓';
+                if (typeof data.rates.USD === 'number' && data.rates.USD > 0) {
+                  var usdToTwd = rate / data.rates.USD;
+                  var twdToUsd = data.rates.USD / rate;
+                  elFxRateUsd.textContent = '1 USD = ' + usdToTwd.toFixed(2) + ' TWD';
+                  elFxRateUsdSub.textContent = '100 美元 ≈ ' + Math.round(usdToTwd * 100) + ' 台幣';
+                  elFxRateTwdUsd.textContent = '1 TWD = ' + twdToUsd.toFixed(4) + ' USD';
+                  elFxRateTwdUsdSub.textContent = '1000 台幣 ≈ ' + (twdToUsd * 1000).toFixed(2) + ' 美元';
+                }
                 var now = new Date();
                 var hh = now.getHours() < 10 ? '0' + now.getHours() : '' + now.getHours();
                 var mm = now.getMinutes() < 10 ? '0' + now.getMinutes() : '' + now.getMinutes();
@@ -1764,9 +1466,6 @@
 
       fetchExchangeRate(false);
       scheduleNextFx();
-
-      loadNotes();
-      setInterval(loadNotes, 10000);
     })();
   </script>
 </body>
