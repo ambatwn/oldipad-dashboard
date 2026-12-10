@@ -1336,8 +1336,11 @@
       }
 
       var isStaticHost = window.location.hostname.indexOf('github.io') !== -1;
+      var lastWeatherFetch = 0;
+      var lastFxFetch = 0;
 
       function fetchWeather(force) {
+        lastWeatherFetch = new Date().getTime();
         var proxyUrl = isStaticHost
           ? ('data/weather.json?t=' + new Date().getTime())
           : ('/api/weather?t=' + new Date().getTime() + (force ? '&force=1' : ''));
@@ -1399,6 +1402,7 @@
       var elBtnFxRefresh = document.getElementById('btn-fx-refresh');
 
       function fetchExchangeRate(force) {
+        lastFxFetch = new Date().getTime();
         elFxUpdated.textContent = '更新中...';
         var fxUrl = isStaticHost
           ? ('data/fx.json?t=' + new Date().getTime())
@@ -1459,18 +1463,21 @@
         return 30 * 60 * 1000;
       }
 
-      function scheduleNextWeather() {
-        setTimeout(function () {
-          fetchWeather(false);
-          scheduleNextWeather();
-        }, getDynamicIntervalMs());
-      }
-
-      function scheduleNextFx() {
-        setTimeout(function () {
-          fetchExchangeRate(false);
-          scheduleNextFx();
-        }, getDynamicIntervalMs());
+      // 以「距離上次更新是否已過期」為基礎的自動更新，
+      // 不依賴單一長時間 setTimeout（iOS 休眠或背景時計時器會被凍結）
+      function checkAndRefreshIfStale() {
+        var now = new Date().getTime();
+        var limit = getDynamicIntervalMs();
+        try {
+          if (now - lastWeatherFetch > limit) {
+            fetchWeather(false);
+          }
+        } catch (e) {}
+        try {
+          if (now - lastFxFetch > limit) {
+            fetchExchangeRate(false);
+          }
+        } catch (e) {}
       }
 
       applyPreferences();
@@ -1478,10 +1485,19 @@
       setInterval(updateClock, 1000);
 
       fetchWeather(false);
-      scheduleNextWeather();
-
       fetchExchangeRate(false);
-      scheduleNextFx();
+
+      // 每分鐘檢查一次是否需要更新
+      setInterval(checkAndRefreshIfStale, 60 * 1000);
+
+      // 螢幕喚醒或切回頁面時，立刻資料過期就補抓
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+          checkAndRefreshIfStale();
+        }
+      });
+      window.addEventListener('pageshow', checkAndRefreshIfStale);
+      window.addEventListener('focus', checkAndRefreshIfStale);
     })();
   </script>
 </body>
