@@ -1456,8 +1456,11 @@
       });
 
       function getDynamicIntervalMs() {
-        // 測試用：全天每 5 分鐘更新一次
-        return 5 * 60 * 1000;
+        var h = new Date().getHours();
+        if (h >= 21 || h < 6) {
+          return 3 * 60 * 60 * 1000;
+        }
+        return 10 * 60 * 1000;
       }
 
       // 以「距離上次更新是否已過期」為基礎的自動更新，
