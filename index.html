@@ -1479,13 +1479,31 @@
 
       applyPreferences();
       updateClock();
-      setInterval(updateClock, 1000);
+      var tickCount = 0;
+      var pageLoadedAt = new Date().getTime();
+      // 時鐘計時器確實在跑，直接借用它每 30 秒檢查一次是否需要更新
+      setInterval(function () {
+        updateClock();
+        tickCount++;
+        if (tickCount % 30 === 0) {
+          checkAndRefreshIfStale();
+        }
+      }, 1000);
 
       fetchWeather(false);
       fetchExchangeRate(false);
 
-      // 每分鐘檢查一次是否需要更新
+      // 每分鐘檢查一次是否需要更新（備援）
       setInterval(checkAndRefreshIfStale, 60 * 1000);
+
+      // 每隔 1 小時自動整頁重新載入，確保拿到最新程式、避免主畫面視窗停在舊狀態
+      setInterval(function () {
+        if (new Date().getTime() - pageLoadedAt > 60 * 60 * 1000) {
+          try {
+            window.location.reload();
+          } catch (e) {}
+        }
+      }, 60 * 1000);
 
       // 螢幕喚醒或切回頁面時，立刻資料過期就補抓
       document.addEventListener('visibilitychange', function () {
