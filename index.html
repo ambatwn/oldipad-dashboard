@@ -280,6 +280,7 @@
     .weather-card {
       -webkit-flex: 1;
       flex: 1;
+      padding: 14px 18px;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -348,7 +349,7 @@
       align-items: center;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding: 10px 0 12px 0;
+      padding: 4px 0 8px 0;
     }
 
     .weather-now-left {
@@ -361,10 +362,11 @@
     }
 
     .weather-temp {
-      font-size: 62px;
+      font-size: 86px;
       font-weight: 800;
-      line-height: 1;
-      margin-left: 14px;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-left: 10px;
       color: #ffffff;
     }
 
@@ -389,8 +391,14 @@
 
     .weather-meta {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.45;
       color: #e2c4ac;
+    }
+
+    .weather-hilo-line {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 2px;
     }
 
     body.theme-light .weather-meta {
@@ -441,10 +449,10 @@
     }
 
     .fc-day-name {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       color: #f3d5bc;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     body.theme-light .fc-day-name {
@@ -452,10 +460,10 @@
     }
 
     .fc-day-temps {
-      margin-top: 6px;
-      font-size: 15px;
+      margin-top: 4px;
+      font-size: 20px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.22;
     }
 
     .fc-hi {
@@ -471,10 +479,10 @@
     }
 
     .fc-pop {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: #93c5fd;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     body.theme-light .fc-pop {
@@ -1147,7 +1155,7 @@
           return false;
         }
         var now = new Date();
-        elWeatherIcon.innerHTML = cuteWeatherIconSvg(cw.weathercode, 76);
+        elWeatherIcon.innerHTML = cuteWeatherIconSvg(cw.weathercode, 68);
         elWeatherTemp.innerHTML = Math.round(cw.temperature) + '°C';
         elWeatherDesc.innerHTML = weatherCodeToText(cw.weathercode);
         elWeatherUpdated.innerHTML = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ' 更新';
@@ -1158,7 +1166,7 @@
           var todayMin = Math.round(daily.temperature_2m_min[0]);
           var todayPop = daily.precipitation_probability_max ? daily.precipitation_probability_max[0] : 0;
           elWeatherMeta.innerHTML =
-            '<div>最高 <span class="weather-hi">' + todayMax + '°</span> / 最低 <span class="weather-lo">' + todayMin + '°</span></div>' +
+            '<div class="weather-hilo-line"><span class="weather-hi">↑' + todayMax + '°</span> <span class="weather-lo">↓' + todayMin + '°</span></div>' +
             '<div>降雨 ' + (todayPop || 0) + '% ・ 風速 ' + cw.windspeed + ' km/h</div>';
 
           var dCount = Math.min(5, daily.time.length);
@@ -1174,7 +1182,7 @@
             stripHtml +=
               '<div class="fc-day-col">' +
                 '<div class="fc-day-name">' + dLabel + '</div>' +
-                cuteWeatherIconSvg(dCode, 38) +
+                cuteWeatherIconSvg(dCode, 34) +
                 '<div class="fc-day-temps">' +
                   '<div class="fc-hi">' + dMax + '°</div>' +
                   '<div class="fc-lo">' + dMin + '°</div>' +
