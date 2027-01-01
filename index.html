@@ -1198,20 +1198,23 @@
         return true;
       }
 
-      var isStaticHost = window.location.hostname.indexOf('github.io') !== -1;
+      var isStaticHost = ((window.location.hostname || '').indexOf('github.io') !== -1) ||
+        ((window.location.href || '').indexOf('github.io') !== -1);
+      var staticBaseUrl = 'https://ambatwn.github.io/oldipad-dashboard/';
       var lastWeatherFetch = 0;
       var lastFxFetch = 0;
 
-      function fetchWeather(force) {
+      function fetchWeather(force, retryLeft) {
+        if (retryLeft === undefined) { retryLeft = 1; }
         lastWeatherFetch = new Date().getTime();
         var proxyUrl = isStaticHost
-          ? ('data/weather.json?t=' + new Date().getTime())
+          ? (staticBaseUrl + 'data/weather.json?t=' + new Date().getTime())
           : ('/api/weather?t=' + new Date().getTime() + (force ? '&force=1' : ''));
         var xhr = new XMLHttpRequest();
 
         elWeatherDesc.innerHTML = '更新中...';
         xhr.open('GET', proxyUrl, true);
-        xhr.timeout = 8000;
+        xhr.timeout = 15000;
 
         xhr.onreadystatechange = function () {
           if (xhr.readyState !== 4) {
@@ -1222,17 +1225,32 @@
               if (renderWeather(JSON.parse(xhr.responseText))) {
                 return;
               }
-            } catch (e) {}
+            } catch (e) {
+              elWeatherDesc.innerHTML = '天氣資料解析失敗';
+              return;
+            }
           }
-          elWeatherDesc.innerHTML = '離線或無法連線';
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchWeather(force, retryLeft - 1); }, 1500);
+            return;
+          }
+          elWeatherDesc.innerHTML = '無法連線 (HTTP ' + (xhr.status || 0) + ')';
         };
 
         xhr.ontimeout = function () {
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchWeather(force, retryLeft - 1); }, 1500);
+            return;
+          }
           elWeatherDesc.innerHTML = '連線逾時';
         };
 
         xhr.onerror = function () {
-          elWeatherDesc.innerHTML = '無法取得天氣';
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchWeather(force, retryLeft - 1); }, 1500);
+            return;
+          }
+          elWeatherDesc.innerHTML = '網路錯誤 (無法取得天氣)';
         };
 
         try {
@@ -1264,15 +1282,16 @@
       var elFxRateTwdUsdSub = document.getElementById('fx-rate-twd-usd-sub');
       var elBtnFxRefresh = document.getElementById('btn-fx-refresh');
 
-      function fetchExchangeRate(force) {
+      function fetchExchangeRate(force, retryLeft) {
+        if (retryLeft === undefined) { retryLeft = 1; }
         lastFxFetch = new Date().getTime();
         elFxUpdated.textContent = '更新中...';
         var fxUrl = isStaticHost
-          ? ('data/fx.json?t=' + new Date().getTime())
+          ? (staticBaseUrl + 'data/fx.json?t=' + new Date().getTime())
           : ('/api/fx?t=' + new Date().getTime() + (force ? '&force=1' : ''));
         var xhr = new XMLHttpRequest();
         xhr.open('GET', fxUrl, true);
-        xhr.timeout = 10000;
+        xhr.timeout = 15000;
         xhr.onreadystatechange = function () {
           if (xhr.readyState !== 4) {
             return;
@@ -1301,17 +1320,36 @@
                 elFxUpdated.textContent = hh + ':' + mm + ' 更新';
                 return;
               }
-            } catch (e) {}
+            } catch (e) {
+              elFxUpdated.textContent = '匯率解析失敗';
+              return;
+            }
           }
-          elFxUpdated.textContent = '匯率讀取失敗';
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchExchangeRate(force, retryLeft - 1); }, 1500);
+            return;
+          }
+          elFxUpdated.textContent = '讀取失敗 (HTTP ' + (xhr.status || 0) + ')';
         };
         xhr.onerror = function () {
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchExchangeRate(force, retryLeft - 1); }, 1500);
+            return;
+          }
           elFxUpdated.textContent = '網路連線失敗';
         };
         xhr.ontimeout = function () {
+          if (retryLeft > 0) {
+            setTimeout(function () { fetchExchangeRate(force, retryLeft - 1); }, 1500);
+            return;
+          }
           elFxUpdated.textContent = '讀取逾時';
         };
-        xhr.send();
+        try {
+          xhr.send();
+        } catch (e) {
+          elFxUpdated.textContent = '無法發送請求';
+        }
       }
 
       elBtnFxRefresh.addEventListener('click', function () {
