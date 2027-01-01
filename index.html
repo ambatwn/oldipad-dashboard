@@ -124,8 +124,8 @@
     }
 
     .col-left {
-      -webkit-flex: 1.25;
-      flex: 1.25;
+      -webkit-flex: 1.5;
+      flex: 1.5;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -158,10 +158,10 @@
       box-shadow: 0 10px 26px rgba(92, 58, 34, 0.09);
     }
 
-    /* 左上：大型暖橘時鐘 */
+    /* 左上：大型暖橘時鐘（與右上月曆等高對齊） */
     .clock-card {
-      -webkit-flex: 1.05;
-      flex: 1.05;
+      -webkit-flex: 1.18;
+      flex: 1.18;
       margin-bottom: 14px;
       padding: 16px 22px 14px 22px;
       display: -webkit-flex;
@@ -187,10 +187,10 @@
     }
 
     .clock-hm {
-      font-size: 166px;
+      font-size: 192px;
       font-weight: 800;
       line-height: 0.9;
-      letter-spacing: -1px;
+      letter-spacing: -3px;
       font-variant-numeric: tabular-nums;
       color: #ff4d1c;
       text-shadow: 0 4px 24px rgba(255, 77, 28, 0.32);
@@ -276,10 +276,10 @@
       color: #7c5238;
     }
 
-    /* 左下：整合天氣卡（即時 + 五日預報） */
+    /* 左下：整合天氣卡（即時 + 五日預報，與右下匯率等高對齊） */
     .weather-card {
-      -webkit-flex: 1.15;
-      flex: 1.15;
+      -webkit-flex: 1;
+      flex: 1;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -481,10 +481,10 @@
       color: #0284c7;
     }
 
-    /* 右上：可愛月曆卡 */
+    /* 右上：可愛月曆卡（與左上時鐘等高對齊） */
     .calendar-card {
-      -webkit-flex: 1.15;
-      flex: 1.15;
+      -webkit-flex: 1.18;
+      flex: 1.18;
       margin-bottom: 14px;
       display: -webkit-flex;
       display: flex;
@@ -612,10 +612,10 @@
       color: #7c5238;
     }
 
-    /* 右下：即時匯率卡 */
+    /* 右下：即時匯率卡（與左下天氣等高對齊） */
     .fx-card {
-      -webkit-flex: 0.95;
-      flex: 0.95;
+      -webkit-flex: 1;
+      flex: 1;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -625,7 +625,7 @@
     }
 
     .fx-rows {
-      margin-top: 10px;
+      margin-top: 8px;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -645,8 +645,8 @@
       justify-content: space-between;
       -webkit-align-items: baseline;
       align-items: baseline;
-      padding: 10px 14px;
-      margin-bottom: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
       border-radius: 12px;
       background-color: rgba(255, 224, 194, 0.06);
       border: 1px solid rgba(255, 224, 194, 0.08);
@@ -662,7 +662,7 @@
     }
 
     .fx-rate-jpy {
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 800;
       color: #fbbf24;
       white-space: nowrap;
@@ -673,7 +673,7 @@
     }
 
     .fx-rate-twd {
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 800;
       color: #7dd3fc;
       white-space: nowrap;
@@ -684,7 +684,7 @@
     }
 
     .fx-rate-usd {
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 800;
       color: #86efac;
       white-space: nowrap;
@@ -695,11 +695,11 @@
     }
 
     .fx-rate-sub {
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 700;
       color: #d6b69c;
       white-space: nowrap;
-      margin-left: 8px;
+      margin-left: 6px;
     }
 
     body.theme-light .fx-rate-sub {
